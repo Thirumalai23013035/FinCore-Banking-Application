@@ -13,9 +13,9 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class AccountInfo {
 
-    private String Accountnumber;
-    private String Accountname;
-    private BigDecimal Accountbalance;
+    private String accountNumber;
+    private String accountName;
+    private BigDecimal accountBalance;
 
 
 }

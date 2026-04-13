@@ -32,17 +32,17 @@ public class User {
 
     private String address;
 
-    private String stateofOrigin;
+    private String stateOrigin;
 
-    private String AccountNumber;
+    private String accountNumber;
 
-    private BigDecimal AccountBalance;
+    private BigDecimal accountBalance;
 
     private String email;
 
     private String phoneNumber;
 
-    private String Alternative_phoneNumber;
+    private String alternative_phoneNumber;
 
     private String status;
 

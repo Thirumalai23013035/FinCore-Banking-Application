@@ -1,7 +1,6 @@
 package com.thiru.thejavasecurebank.dto;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -22,13 +21,12 @@ public class UserRequest {
 
     private String address;
 
-    private String stateofOrigin;
+    private String stateOrigin;
 
     private String email;
 
     private String phoneNumber;
 
-    private String Alternative_phoneNumber;
+    private String alternative_phoneNumber;
 
-    private String status;
 }

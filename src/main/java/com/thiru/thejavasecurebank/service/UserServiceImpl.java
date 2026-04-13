@@ -2,6 +2,7 @@ package com.thiru.thejavasecurebank.service;
 
 import com.thiru.thejavasecurebank.dto.AccountInfo;
 import com.thiru.thejavasecurebank.dto.BankResponse;
+import com.thiru.thejavasecurebank.dto.EmailDetails;
 import com.thiru.thejavasecurebank.dto.UserRequest;
 import com.thiru.thejavasecurebank.entity.User;
 import com.thiru.thejavasecurebank.repository.UserRepository;
@@ -18,6 +19,9 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private UserEmailDetails userEmailDetails;
 
     @Override
     public BankResponse createAccount(UserRequest userRequest) {
@@ -42,7 +46,7 @@ public class UserServiceImpl implements UserService {
         newuser.setOtherName(userRequest.getOtherName());
         newuser.setGender(userRequest.getGender());
         newuser.setAddress(userRequest.getAddress());
-        newuser.setStateofOrigin(userRequest.getStateofOrigin());
+        newuser.setStateOrigin(userRequest.getStateOrigin());
         newuser.setAccountNumber(Accountnumber_generator.accountno());
         newuser.setAccountBalance(BigDecimal.ZERO);
         newuser.setPhoneNumber(userRequest.getPhoneNumber());
@@ -54,6 +58,17 @@ public class UserServiceImpl implements UserService {
         BankResponse res = new BankResponse();
 
         AccountInfo accountInfo = new AccountInfo();
+
+        EmailDetails emailDetails = new EmailDetails();
+
+        emailDetails.setRecipient(savedUser.getEmail());
+        emailDetails.setSubject("REGARDING TO ACCOUNT CREATION");
+        emailDetails.setMessageBody(
+                "Hi " + savedUser.getFirstName() +
+                        ", Your account is created. Acc No: " + savedUser.getAccountNumber()
+        );
+
+        userEmailDetails.sending_email(emailDetails);
 
         res.setResponsecode(Accountnumber_generator.account_create_code);
         res.setResponsemessage(Accountnumber_generator.account_create_message);
