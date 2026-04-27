@@ -22,7 +22,6 @@ public class User {
     private Long id;
 
     private String firstName;
-    private String testField;
 
     private String lastName;
 
@@ -42,7 +41,7 @@ public class User {
 
     private String phoneNumber;
 
-    private String alternative_phoneNumber;
+    private String alternativePhoneNumber;
 
     private String status;
 

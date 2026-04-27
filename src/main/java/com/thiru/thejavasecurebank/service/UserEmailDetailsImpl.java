@@ -28,7 +28,7 @@ public class UserEmailDetailsImpl implements UserEmailDetails {
             message.setTo(emailDetails.getRecipient());
 
             javaMailSender.send(message);
-            System.out.println("Mail successfully sended");
+            System.out.println("Mail successfully sent");
         } catch (MailException e) {
             System.out.println("invalid");
         }

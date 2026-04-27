@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 
 public class UserRequest {
 
+
     private String firstName;
 
     private String lastName;
@@ -27,6 +28,6 @@ public class UserRequest {
 
     private String phoneNumber;
 
-    private String alternative_phoneNumber;
+    private String alternativePhoneNumber;
 
 }
